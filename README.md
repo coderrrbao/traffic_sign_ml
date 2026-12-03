@@ -51,9 +51,15 @@ data dictionary, missing values, class imbalance, ROI/image distributions,
 correlations, wide-scene box coverage, and preprocessing needs for V1–V4. EDA
 reads `data/raw/` and `data/external/GTSDB_Train_and_Test/` without modifying
 raw data; generated tables and plots are saved under
-`experiments/Experiment_0_EDA/results/`. The repository does not record the
-exact download mirror for the local GTSRB copy, so add that URL before
-submitting the report.
+`experiments/Experiment_0_EDA/results/`.
+
+Dataset references:
+
+- GTSRB close-up classification dataset: [Kaggle GTSRB dataset](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign/data), [Zenodo record](https://zenodo.org/records/11526387), and [original paper](https://ieeexplore.ieee.org/abstract/document/6033395).
+- GTSDB wide-scene detection dataset: [Kaggle GTSDB dataset](https://www.kaggle.com/datasets/icebearogo/german-traffic-sign-detection-gtsdb-dataset) and [official benchmark page](https://benchmark.ini.rub.de/gtsdb_dataset.html).
+
+These are dataset reference/distribution links; they do not prove which mirror
+was used for the local copies in `data/`.
 
 ## Training
 

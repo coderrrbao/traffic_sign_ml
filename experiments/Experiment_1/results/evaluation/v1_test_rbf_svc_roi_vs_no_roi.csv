@@ -1,0 +1,3 @@
+Model,Input,Accuracy,Macro Precision,Macro Recall,Macro F1,Predict time (seconds),Throughput (images/second),Accuracy change vs ROI (percentage points),Macro F1 change vs ROI (percentage points)
+SVC RBF (stratified Train subset),Test image with ROI,0.7105304829770388,0.6918106538789489,0.6346921885551814,0.6448776915633262,31.60198219999438,399.6584745877822,0.0,0.0
+SVC RBF (stratified Train subset),Test image without ROI,0.29334916864608074,0.4185767090755912,0.24051507261416258,0.24362663130082504,30.2172533999983,417.973130542722,-41.718131433095806,-40.125106026250116

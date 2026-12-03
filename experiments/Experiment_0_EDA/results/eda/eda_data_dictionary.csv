@@ -1,0 +1,12 @@
+﻿Field,File(s),Ý nghĩa
+Width,Train/Test,Chiều rộng ảnh gốc (pixel).
+Height,Train/Test,Chiều cao ảnh gốc (pixel).
+Roi.X1,Train/Test,Tọa độ x trái của bounding box biển báo (pixel).
+Roi.Y1,Train/Test,Tọa độ y trên của bounding box biển báo (pixel).
+Roi.X2,Train/Test,Tọa độ x phải của bounding box (pixel; code crop dùng mốc cuối loại trừ).
+Roi.Y2,Train/Test,Tọa độ y dưới của bounding box (pixel; code crop dùng mốc cuối loại trừ).
+ClassId,Train/Test/Meta,"Nhãn lớp biển báo, 0–42; biến mục tiêu dạng categorical."
+Path,Train/Test/Meta,Đường dẫn ảnh tương đối trong data/raw/.
+ShapeId,Meta,"Mã nhóm hình dạng biển báo; categorical, không mang thứ tự số."
+ColorId,Meta,"Mã nhóm màu biển báo; categorical, không mang thứ tự số."
+SignId,Meta,"Mã định danh biển báo trong metadata nguồn; categorical, không dùng làm nhãn."

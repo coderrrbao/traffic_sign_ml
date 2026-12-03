@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# IDE/editor
+.vscode/
+.idea/
+*.code-workspace
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dataset inputs and generated processed data
+/data/raw/*
+!/data/raw/.gitkeep
+/data/external/*
+!/data/external/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/datasetanh/
+
+# Training outputs
+/runs/
+/wandb/
+/lightning_logs/
+/output/
+/outputs/
+
+# Video data and generated video predictions
+*.mp4
+
+# Model weights and serialized estimators
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.onnx
+*.h5
+*.keras
+*.safetensors
+
+# Jupyter and notebook caches
+*.nbconvert.ipynb
+
+# Local logs, archives and temporary files
+*.log
+*.tmp
+*.cache
+*.zip
+
+# Keep source notebooks, reports and charts
+!/experiments/
+

@@ -1,0 +1,2 @@
+Model,Samples,Accuracy,Macro Precision,Macro Recall,Macro F1,Predict time (seconds),Throughput (images/second)
+V1 HOG + SVM RBF (C=10),12630,0.9003167062549485,0.9098438314035565,0.8715937312977251,0.8849276711609111,51.845594500000516,243.6079694292998

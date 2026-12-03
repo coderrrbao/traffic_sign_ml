@@ -1,0 +1,44 @@
+ClassId,ClassNameVI,Recall
+0,Giới hạn tốc độ 20 km/h,0.9333333333333333
+1,Giới hạn tốc độ 30 km/h,0.6583333333333333
+2,Giới hạn tốc độ 50 km/h,0.8413333333333334
+3,Giới hạn tốc độ 60 km/h,0.8311111111111111
+4,Giới hạn tốc độ 70 km/h,0.9424242424242424
+5,Giới hạn tốc độ 80 km/h,0.6825396825396826
+6,Hết giới hạn tốc độ 80 km/h,0.74
+7,Giới hạn tốc độ 100 km/h,0.88
+8,Giới hạn tốc độ 120 km/h,0.7777777777777778
+9,Cấm vượt,0.9416666666666667
+10,"Cấm xe tải trên 3,5 tấn vượt",0.9666666666666667
+11,Đường ưu tiên tại giao lộ,0.7119047619047619
+12,Đường ưu tiên,0.9884057971014493
+13,Nhường đường,0.9958333333333333
+14,Dừng lại,0.9851851851851852
+15,Cấm các loại xe,0.9857142857142858
+16,"Cấm xe tải trên 3,5 tấn",0.9933333333333333
+17,Cấm đi vào,0.9333333333333333
+18,Cảnh báo nguy hiểm chung,0.8666666666666667
+19,Khúc cua nguy hiểm bên trái,0.9833333333333333
+20,Khúc cua nguy hiểm bên phải,0.9888888888888889
+21,Đường cong kép,0.6777777777777778
+22,Đường gồ ghề,0.7083333333333334
+23,Đường trơn trượt,0.78
+24,Đường hẹp về bên phải,0.9222222222222223
+25,Công trường đang thi công,0.8208333333333333
+26,Đèn tín hiệu giao thông,0.7888888888888889
+27,Người đi bộ qua đường,0.4
+28,Trẻ em qua đường,0.8133333333333334
+29,Xe đạp qua đường,0.8222222222222222
+30,Cảnh báo băng tuyết,0.64
+31,Động vật hoang dã qua đường,0.9740740740740741
+32,Hết mọi lệnh cấm về tốc độ và vượt,0.5
+33,Bắt buộc rẽ phải phía trước,1.0
+34,Bắt buộc rẽ trái phía trước,1.0
+35,Bắt buộc đi thẳng,0.9512820512820512
+36,Được đi thẳng hoặc rẽ phải,1.0
+37,Được đi thẳng hoặc rẽ trái,0.9833333333333333
+38,Đi theo bên phải,0.9898550724637681
+39,Đi theo bên trái,0.9888888888888889
+40,Bắt buộc đi theo vòng xuyến,0.9222222222222223
+41,Hết cấm vượt,0.7333333333333333
+42,"Hết cấm xe tải trên 3,5 tấn vượt",0.7

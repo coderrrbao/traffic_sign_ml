@@ -1,0 +1,3 @@
+﻿split,rows,missing_cells,duplicate_paths,invalid_dimensions,invalid_roi,invalid_class_ids,missing_image_files,missing_classes
+Train,39209,0,0,0,0,0,0,0
+Test,12630,0,0,0,0,0,0,0
