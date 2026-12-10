@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil
-from typing import List, Tuple
+from typing import List, Tuple, Union
 
 import cv2
 import numpy as np
@@ -9,7 +9,22 @@ import numpy as np
 BoundingBox = Tuple[int, int, int, int]
 
 
-def resolve_yolo_device(device: str):
+def resolve_yolo_device(device: Union[str, int]):
+    if isinstance(device, int):
+        try:
+            import torch
+        except ImportError as error:
+            raise ImportError(
+                'Thiếu PyTorch; cài dependency từ requirements.txt trước.'
+            ) from error
+        if not torch.cuda.is_available():
+            raise RuntimeError(
+                'Đã yêu cầu GPU nhưng PyTorch/CUDA hiện không khả dụng. '
+                'Cài bản PyTorch hỗ trợ CUDA tương thích driver NVIDIA.'
+            )
+        if device < 0 or device >= torch.cuda.device_count():
+            raise ValueError(f'Không tồn tại CUDA device {device}.')
+        return device
     if device == 'auto':
         try:
             import torch
@@ -98,7 +113,7 @@ def predict_yolo_boxes(
     image: np.ndarray,
     confidence: float = 0.25,
     image_size: int = 640,
-    device: str = 'cpu',
+    device: Union[str, int] = 'cpu',
 ) -> List[Tuple[BoundingBox, float]]:
     if image is None or image.size == 0:
         raise ValueError('Ảnh đầu vào YOLO không hợp lệ hoặc rỗng.')

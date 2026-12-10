@@ -1,2 +1,2 @@
-Pipeline,End-to-end Accuracy,End-to-end Macro Recall,Detection Precision IoU50,Detection Recall IoU50
-V3 YOLO + HOG + SVM (IoU-matched ROI),0.8977830562153603,0.8506690466702818,0.9988095238095238,0.996437054631829
+Pipeline,End-to-end Accuracy,End-to-end Macro Recall,End-to-end Macro F1,Detection Precision IoU50,Detection Recall IoU50
+V3 YOLO + HOG + SVM (IoU-matched ROI),0.8977830562153603,0.8506690466702818,0.8847276872482875,0.9988095238095238,0.996437054631829

@@ -1,0 +1,2 @@
+Dataset,Test images,Ground-truth signs,Detections,TP @ IoU 0.5,FP,FN,Detection precision @ IoU 0.5,Detection recall @ IoU 0.5,CNN-classified YOLO crops,Matched-box accuracy,End-to-end accuracy,End-to-end macro recall,End-to-end macro F1
+GTSRB Test,12630,12630,12672,12572,100,58,0.9921085858585859,0.9954077593032462,12630,0.9544189006443401,0.9499604117181314,0.9283712689961426,0.9303591911876149

@@ -1,0 +1,8 @@
+{
+  "selected_algorithm": "SVC RBF",
+  "best_params_": {
+    "C": 10
+  },
+  "cross_validation_macro_f1": 0.9033220410777952,
+  "validation_macro_f1": 0.8730785289350448
+}

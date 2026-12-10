@@ -67,7 +67,7 @@ DEFAULT_V2_SVM_PATH = (
 DEFAULT_V3_SVM_PATH = (
     PROJECT_ROOT
     / 'models'
-    / 'model_v3_hog_svm_full_rtx3050.pkl'
+    / 'model_v3_hog_svm.pkl'
 )
 
 

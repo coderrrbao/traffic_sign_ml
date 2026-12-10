@@ -1,2 +1,2 @@
-Test images,Predicted boxes,Images with candidate ROI,TP at IoU >= 0.5,FP,FN,ROI precision,ROI recall,Class accuracy on matched ROI,End-to-end accuracy
-12630,9606,9258,7998,1608,4632,0.8326046221111805,0.6332541567695962,0.7375593898474618,0.46706254948535236
+Test images,Predicted boxes,Boxes per image,TP at IoU >= 0.5,FP,FN,ROI precision,ROI recall,Mean IoU of matched boxes,Class accuracy on matched ROI (HSV crop),Class accuracy on same images (GT ROI),End-to-end accuracy
+12630,9606,0.7605700712589074,7998,1608,4632,0.8326046221111805,0.6332541567695962,0.7364413142204285,0.7375593898474618,0.9058514628657164,0.46706254948535236
