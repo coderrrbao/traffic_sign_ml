@@ -378,7 +378,7 @@
             detections,
           );
           status.textContent =
-            `Đang nhận diện video · ${detections.length} kết quả CNN ≥95%`;
+            `Đang nhận diện video · phát hiện ${detections.length} biển báo`;
           renderResults(detections);
         };
         socket.onerror = () => {
@@ -481,7 +481,7 @@
 
           if (data.count === 0) {
             status.textContent =
-              'Không có biển báo nào đạt độ tin cậy CNN từ 95%.';
+              'Không phát hiện biển báo nào thỏa ngưỡng của mô hình.';
             await preview.decode();
             drawDetections(boxOverlay, preview.naturalWidth, preview.naturalHeight, []);
             return;

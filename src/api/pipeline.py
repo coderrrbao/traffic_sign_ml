@@ -1,8 +1,8 @@
 from pathlib import Path
 
 import cv2
+import joblib
 import numpy as np
-import torch
 
 from src.dataset.labels import CLASS_NAMES_VI
 from src.detection.yolo_detector import (
@@ -10,25 +10,30 @@ from src.detection.yolo_detector import (
     predict_yolo_boxes,
     resolve_yolo_device,
 )
-from src.preprocessing.cnn import preprocess_cnn_crop
-from src.preprocessing.common import crop_roi
-from src.model.custom_cnn import load_custom_cnn
+from src.preprocessing.common import crop_roi, resize_image
+from src.preprocessing.hog import (
+    COLOR_HOG_FEATURE_COUNT,
+    HOG_INPUT_SIZE,
+    extract_color_hog_feature,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CNN_PATH = (
+DEFAULT_SVM_PATH = (
     PROJECT_ROOT
+    / 'experiments'
+    / 'Experiment_4'
     / 'models'
-    / 'model_v4_yolo_cnn_rtx3050.pt'
+    / 'model_v4_color_hog_svm.pkl'
 )
 DEFAULT_DETECTOR_PATH = (
     PROJECT_ROOT
+    / 'experiments'
+    / 'Experiment_4'
     / 'models'
     / 'yolo_v4_multiscene.pt'
 )
-INPUT_SIZE = 32
 NUM_CLASSES = 43
-MIN_CNN_CONFIDENCE = 0.95
 
 
 def decode_image(image_bytes: bytes) -> np.ndarray:
@@ -46,7 +51,7 @@ def decode_image(image_bytes: bytes) -> np.ndarray:
 class TrafficSignPipeline:
     def __init__(
         self,
-        cnn_path: Path = DEFAULT_CNN_PATH,
+        svm_path: Path = DEFAULT_SVM_PATH,
         detector_path: Path = DEFAULT_DETECTOR_PATH,
         device: str = 'cpu',
         confidence: float = 0.25,
@@ -54,25 +59,41 @@ class TrafficSignPipeline:
     ) -> None:
         if not 0 <= confidence <= 1:
             raise ValueError('confidence phải nằm trong [0, 1].')
-        if image_size < INPUT_SIZE:
-            raise ValueError(f'image_size phải >= {INPUT_SIZE}.')
+        if image_size < HOG_INPUT_SIZE:
+            raise ValueError(f'image_size phải >= {HOG_INPUT_SIZE}.')
+        if not svm_path.is_file():
+            raise FileNotFoundError(f'Không tìm thấy model V4 SVM: {svm_path}')
+        if not detector_path.is_file():
+            raise FileNotFoundError(
+                f'Không tìm thấy detector V4 YOLO: {detector_path}'
+            )
 
         resolved_device = resolve_yolo_device(device)
-        self.device = (
-            torch.device(f'cuda:{resolved_device}')
-            if isinstance(resolved_device, int)
-            else torch.device('cpu')
-        )
         self.yolo_device = str(resolved_device)
         self.confidence = confidence
         self.image_size = image_size
-        self.cnn = load_custom_cnn(
-            cnn_path,
-            self.device,
-            NUM_CLASSES,
-            INPUT_SIZE,
+        self.classifier = joblib.load(svm_path)
+        feature_count = getattr(
+            self.classifier,
+            'n_features_in_',
+            COLOR_HOG_FEATURE_COUNT,
         )
+        if int(feature_count) != COLOR_HOG_FEATURE_COUNT:
+            raise ValueError(
+                f'Model V4 SVM phải nhận {COLOR_HOG_FEATURE_COUNT} '
+                f'đặc trưng Color-HOG, nhận được {feature_count}.'
+            )
         self.detector = load_yolo_model(detector_path)
+
+    @staticmethod
+    def _margin_confidence(decision_scores: np.ndarray, class_id: int) -> float:
+        scores = np.asarray(decision_scores, dtype=np.float64).reshape(-1)
+        if scores.size != NUM_CLASSES:
+            return 1.0
+        scores = scores - np.max(scores)
+        probabilities = np.exp(scores)
+        probabilities /= probabilities.sum()
+        return float(probabilities[class_id])
 
     def predict(
         self,
@@ -96,17 +117,22 @@ class TrafficSignPipeline:
         predictions = []
         for box, detection_confidence in detections:
             crop = crop_roi(image, box)
-            inputs = (
-                preprocess_cnn_crop(crop, INPUT_SIZE)
-                .unsqueeze(0)
-                .to(self.device)
+            roi = resize_image(
+                crop,
+                (HOG_INPUT_SIZE, HOG_INPUT_SIZE),
             )
-            with torch.inference_mode():
-                probabilities = torch.softmax(self.cnn(inputs), dim=1)[0]
-            class_id = int(probabilities.argmax().item())
-            class_confidence = float(probabilities[class_id].item())
-            if class_confidence < MIN_CNN_CONFIDENCE:
-                continue
+            features = extract_color_hog_feature(roi).reshape(1, -1)
+            class_id = int(self.classifier.predict(features)[0])
+            decision_scores = None
+            if hasattr(self.classifier, 'decision_function'):
+                raw_scores = self.classifier.decision_function(features)
+                if np.asarray(raw_scores).ndim == 2:
+                    decision_scores = np.asarray(raw_scores)[0]
+            class_confidence = (
+                self._margin_confidence(decision_scores, class_id)
+                if decision_scores is not None
+                else 1.0
+            )
             predictions.append(
                 {
                     'bbox': list(box),

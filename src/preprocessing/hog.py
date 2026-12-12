@@ -11,6 +11,7 @@ from src.preprocessing.common import crop_roi, read_bgr_image, resize_image
 
 HOG_INPUT_SIZE = 32
 HOG_FEATURE_COUNT = 324
+COLOR_HOG_FEATURE_COUNT = HOG_FEATURE_COUNT * 3
 
 
 def extract_hog_feature(image: np.ndarray) -> np.ndarray:
@@ -31,6 +32,29 @@ def extract_hog_feature(image: np.ndarray) -> np.ndarray:
         cells_per_block=(2, 2),
         block_norm='L2-Hys',
         visualize=False,
+    )
+
+
+def extract_color_hog_feature(image: np.ndarray) -> np.ndarray:
+    if image is None or image.size == 0:
+        raise ValueError('Ảnh đầu vào không hợp lệ hoặc rỗng.')
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError(
+            f'Color-HOG cần ảnh BGR 3 kênh, nhận được shape={image.shape}.'
+        )
+
+    return np.concatenate(
+        [
+            hog(
+                image[:, :, channel],
+                orientations=9,
+                pixels_per_cell=(8, 8),
+                cells_per_block=(2, 2),
+                block_norm='L2-Hys',
+                visualize=False,
+            )
+            for channel in range(3)
+        ]
     )
 
 

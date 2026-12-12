@@ -1,6 +1,7 @@
 {
   "best_params_": {
-    "C": 10
+    "C": 10,
+    "class_weight": "balanced"
   },
   "cross_validation_macro_f1": 0.7967215184151316,
   "validation_macro_f1": 0.7860401596108039

@@ -1,0 +1,27 @@
+﻿Version,Ten anh,Nguon notebook,File de dung slide
+V1,v1_best_model_test_confusion_matrix_roi.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_best_model_test_confusion_matrix_roi.png
+V1,v1_best_model_test_roi_vs_no_roi.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_best_model_test_roi_vs_no_roi.png
+V1,v1_pixel_svm_kernel_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_pixel_svm_kernel_comparison.png
+V1,v1_pixel_validation_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_pixel_validation_comparison.png
+V1,v1_preprocessing_examples.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_preprocessing_examples.png
+V1,v1_test_confusion_matrix_roi.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_test_confusion_matrix_roi.png
+V1,v1_test_rbf_confusion_matrix_roi.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_test_rbf_confusion_matrix_roi.png
+V1,v1_test_roi_vs_no_roi.png,d:\BAO\traffic_sign_ml\experiments\Experiment_1\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V1\v1_test_roi_vs_no_roi.png
+V2,chart_v1_v2_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\chart_v1_v2_comparison.png
+V2,chart_v2_confusion_matrix.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\chart_v2_confusion_matrix.png
+V2,hog_wide_scene_roi_example.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\hog_wide_scene_roi_example.png
+V2,hsv_pipeline_case_studies.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\hsv_pipeline_case_studies.png
+V2,hsv_pipeline_error_breakdown.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\hsv_pipeline_error_breakdown.png
+V2,hsv_roi_pipeline_example.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\hsv_roi_pipeline_example.png
+V2,svm_variant_validation.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\svm_variant_validation.png
+V2,v2_hog_validation_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_2\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V2\v2_hog_validation_comparison.png
+V3,v1_v2_v3_iou_test_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_3\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V3\v1_v2_v3_iou_test_comparison.png
+V3,v1_v2_v3_no_roi_test_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_3\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V3\v1_v2_v3_no_roi_test_comparison.png
+V3,v1_v2_v3_test_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_3\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V3\v1_v2_v3_test_comparison.png
+V3,v3_gtsdb_00720_wide_test.png,d:\BAO\traffic_sign_ml\experiments\Experiment_3\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V3\v3_gtsdb_00720_wide_test.png
+V3,v3_gtsdb_wide_scene_example.png,d:\BAO\traffic_sign_ml\experiments\Experiment_3\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V3\v3_gtsdb_wide_scene_example.png
+V4,v3_vs_v4_roi_classifier_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_4\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V4\v3_vs_v4_roi_classifier_comparison.png
+V4,v4_gtsdb_test_detector_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_4\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V4\v4_gtsdb_test_detector_comparison.png
+V4,v4_gtsrb_e2e_comparison.png,d:\BAO\traffic_sign_ml\experiments\Experiment_4\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V4\v4_gtsrb_e2e_comparison.png
+V4,v4_v3_vs_v4_gtsdb_sample.png,d:\BAO\traffic_sign_ml\experiments\Experiment_4\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V4\v4_v3_vs_v4_gtsdb_sample.png
+V4,v4_wide_scene_00720_demo.png,d:\BAO\traffic_sign_ml\experiments\Experiment_4\results\evaluation,d:\BAO\traffic_sign_ml\presentation\notebook_charts\V4\v4_wide_scene_00720_demo.png

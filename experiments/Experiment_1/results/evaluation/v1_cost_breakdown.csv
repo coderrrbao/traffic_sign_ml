@@ -1,6 +1,6 @@
 Giai đoạn,Giây
-"Nạp/trích xuất đặc trưng ROI (Train + Test, có cache)",0.154
-"Trích xuất đặc trưng ảnh nguyên bản (Test, không ROI)",123.619
-Fit cuối cùng (Logistic Regression) trên Train,94.799
-"Predict Test, có ROI (chỉ mô hình)",0.048
+"Nạp/trích xuất đặc trưng ROI (Train + Test, có cache)",0.384
+"Trích xuất đặc trưng ảnh nguyên bản (Test, không ROI)",120.041
+Fit cuối cùng (Logistic Regression) trên Train,231.995
+"Predict Test, có ROI (chỉ mô hình)",0.09
 "Predict Test, không ROI (chỉ mô hình)",0.025
